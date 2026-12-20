@@ -243,9 +243,17 @@ export const Login: React.FC = () => {
           </button>
         </form>
 
-        <div className="pt-2 text-center">
+        <div className="pt-2 text-center space-y-1.5">
           <p className="text-[11px] text-slate-400">
             Protected by JWT & Enterprise MongoDB Security
+          </p>
+          <p className="text-[11px] text-slate-400">
+            <Link
+              to="/privacy"
+              className="font-semibold text-sky-600 hover:text-sky-700 hover:underline"
+            >
+              Privacy Policy
+            </Link>
           </p>
         </div>
       </div>

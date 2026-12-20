@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { api } from '../services/api';
 import {
   ShieldCheck,
@@ -434,7 +434,10 @@ export const CustomerPortal: React.FC = () => {
           </div>
 
           <p className="text-[11px] text-slate-400 text-center">
-            Secured by Milk & More Privacy Guard &bull; IDOR Protected
+            Secured by Milk & More Privacy Guard &bull; IDOR Protected &bull;{' '}
+            <Link to="/privacy" className="text-brand-700 hover:underline font-semibold">
+              Privacy Policy
+            </Link>
           </p>
         </div>
       </div>
@@ -832,6 +835,12 @@ export const CustomerPortal: React.FC = () => {
             )}
           </>
         )}
+
+        <footer className="pt-4 text-center text-[11px] text-slate-400">
+          <Link to="/privacy" className="text-slate-500 hover:text-slate-800 underline font-medium">
+            Privacy Policy
+          </Link>
+        </footer>
       </main>
     </div>
   );

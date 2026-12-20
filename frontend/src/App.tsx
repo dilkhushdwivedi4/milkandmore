@@ -31,110 +31,124 @@ import { ResetPassword } from './pages/ResetPassword';
 import { CustomerPortal } from './pages/CustomerPortal';
 import { CustomerAccounts } from './pages/CustomerAccounts';
 import { CustomerHisaab } from './pages/CustomerHisaab';
+import { PrivacyPolicy } from './pages/PrivacyPolicy';
 
 export const App: React.FC = () => {
   return (
     <BrowserRouter>
-      <AuthProvider>
-        <ToastProvider>
-          <Routes>
-            {/* Public Auth Routes & Customer Portal */}
-            <Route path="/login" element={<Login />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
-            <Route path="/customer/portal/:token" element={<CustomerPortal />} />
+      <Routes>
+        {/* Completely Public Standalone Legal Routes (No AuthProvider / No Login Required) */}
+        <Route path="/privacy" element={<PrivacyPolicy />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/privacy-policy.html" element={<PrivacyPolicy />} />
 
-            {/* Authenticated Application Shell with Route Protection */}
-            <Route
-              path="/"
-              element={
-                <ProtectedRoute>
-                  <AppLayout />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<Dashboard />} />
-              <Route path="today" element={<TodaysDelivery />} />
-              <Route path="scan" element={<ScanQR />} />
-              <Route path="blank-qr" element={<BlankQR />} />
-              <Route path="customers" element={<Customers />} />
-              <Route path="customers/:id" element={<CustomerProfile />} />
-              <Route path="accounts" element={<CustomerAccounts />} />
-              <Route path="hisaab" element={<CustomerAccounts />} />
-              <Route path="products" element={<Products />} />
-              <Route path="inventory" element={<Inventory />} />
-              <Route path="customer-rates" element={<CustomerRates />} />
-              <Route
-                path="purchases"
-                element={
-                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
-                    <Purchases />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="suppliers"
-                element={
-                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
-                    <Suppliers />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="suppliers/:id"
-                element={
-                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
-                    <SupplierDetails />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="expenses"
-                element={
-                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
-                    <Expenses />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="payments" element={<Payments />} />
-              <Route path="bills" element={<Bills />} />
-              <Route
-                path="financials"
-                element={
-                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
-                    <Financials />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="reports"
-                element={
-                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
-                    <Reports />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="exports"
-                element={
-                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
-                    <DataExport />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="settings"
-                element={
-                  <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
-                    <Settings />
-                  </ProtectedRoute>
-                }
-              />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Route>
-          </Routes>
-        </ToastProvider>
-      </AuthProvider>
+        {/* Application Routes with Auth & Toast Context */}
+        <Route
+          path="/*"
+          element={
+            <AuthProvider>
+              <ToastProvider>
+                <Routes>
+                  {/* Public Auth & Customer Portal Routes */}
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
+                  <Route path="/reset-password" element={<ResetPassword />} />
+                  <Route path="/customer/portal/:token" element={<CustomerPortal />} />
+
+                  {/* Authenticated Application Shell with Route Protection */}
+                  <Route
+                    path="/"
+                    element={
+                      <ProtectedRoute>
+                        <AppLayout />
+                      </ProtectedRoute>
+                    }
+                  >
+                    <Route index element={<Dashboard />} />
+                    <Route path="today" element={<TodaysDelivery />} />
+                    <Route path="scan" element={<ScanQR />} />
+                    <Route path="blank-qr" element={<BlankQR />} />
+                    <Route path="customers" element={<Customers />} />
+                    <Route path="customers/:id" element={<CustomerProfile />} />
+                    <Route path="accounts" element={<CustomerAccounts />} />
+                    <Route path="hisaab" element={<CustomerAccounts />} />
+                    <Route path="products" element={<Products />} />
+                    <Route path="inventory" element={<Inventory />} />
+                    <Route path="customer-rates" element={<CustomerRates />} />
+                    <Route
+                      path="purchases"
+                      element={
+                        <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
+                          <Purchases />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="suppliers"
+                      element={
+                        <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
+                          <Suppliers />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="suppliers/:id"
+                      element={
+                        <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
+                          <SupplierDetails />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="expenses"
+                      element={
+                        <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
+                          <Expenses />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route path="payments" element={<Payments />} />
+                    <Route path="bills" element={<Bills />} />
+                    <Route
+                      path="financials"
+                      element={
+                        <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
+                          <Financials />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="reports"
+                      element={
+                        <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
+                          <Reports />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="exports"
+                      element={
+                        <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
+                          <DataExport />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="settings"
+                      element={
+                        <ProtectedRoute allowedRoles={['OWNER', 'ADMIN']}>
+                          <Settings />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </Route>
+                </Routes>
+              </ToastProvider>
+            </AuthProvider>
+          }
+        />
+      </Routes>
     </BrowserRouter>
   );
 };

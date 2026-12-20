@@ -24,6 +24,7 @@ import {
   Calendar,
   History,
   Tag,
+  ShieldCheck,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -129,6 +130,7 @@ export const DesktopSidebar: React.FC = () => {
       items: [
         { to: '/exports', label: 'Data Export (CSV)', icon: FileSpreadsheet, adminOnly: true },
         { to: '/settings', label: 'Settings & Dairy Info', icon: Settings, adminOnly: true },
+        { to: '/privacy', label: 'Privacy Policy', icon: ShieldCheck },
       ],
     },
   ];
