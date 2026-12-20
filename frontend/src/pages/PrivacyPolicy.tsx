@@ -341,7 +341,16 @@ export const PrivacyPolicy: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <footer className="text-center text-xs text-slate-400 pb-6 space-y-1">
+        <footer className="text-center text-xs text-slate-400 pb-6 space-y-1.5">
+          <p className="space-x-3">
+            <a href="/privacy-policy" className="text-slate-500 hover:text-slate-800 underline font-medium">
+              Privacy Policy
+            </a>
+            <span>&bull;</span>
+            <a href="/terms-and-conditions" className="text-slate-500 hover:text-slate-800 underline font-medium">
+              Terms &amp; Conditions
+            </a>
+          </p>
           <p>&copy; {new Date().getFullYear()} Milk &amp; More. All rights reserved.</p>
         </footer>
       </main>

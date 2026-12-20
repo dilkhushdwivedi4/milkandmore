@@ -437,6 +437,10 @@ export const CustomerPortal: React.FC = () => {
             Secured by Milk & More Privacy Guard &bull; IDOR Protected &bull;{' '}
             <Link to="/privacy" className="text-brand-700 hover:underline font-semibold">
               Privacy Policy
+            </Link>{' '}
+            &bull;{' '}
+            <Link to="/terms-and-conditions" className="text-brand-700 hover:underline font-semibold">
+              Terms &amp; Conditions
             </Link>
           </p>
         </div>
@@ -836,9 +840,13 @@ export const CustomerPortal: React.FC = () => {
           </>
         )}
 
-        <footer className="pt-4 text-center text-[11px] text-slate-400">
+        <footer className="pt-4 text-center text-[11px] text-slate-400 space-x-2">
           <Link to="/privacy" className="text-slate-500 hover:text-slate-800 underline font-medium">
             Privacy Policy
+          </Link>
+          <span>&bull;</span>
+          <Link to="/terms-and-conditions" className="text-slate-500 hover:text-slate-800 underline font-medium">
+            Terms &amp; Conditions
           </Link>
         </footer>
       </main>

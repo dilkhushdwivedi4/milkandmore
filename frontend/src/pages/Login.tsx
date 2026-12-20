@@ -254,6 +254,13 @@ export const Login: React.FC = () => {
             >
               Privacy Policy
             </Link>
+            <span className="mx-1.5">&bull;</span>
+            <Link
+              to="/terms-and-conditions"
+              className="font-semibold text-sky-600 hover:text-sky-700 hover:underline"
+            >
+              Terms &amp; Conditions
+            </Link>
           </p>
         </div>
       </div>

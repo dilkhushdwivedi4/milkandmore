@@ -20,6 +20,7 @@ import {
   Calculator,
   Tag,
   ShieldCheck,
+  FileCheck,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -50,6 +51,7 @@ export const MobileBottomNav: React.FC = () => {
     { to: '/exports', label: 'Data Export (CSV)', icon: FileSpreadsheet, adminOnly: true },
     { to: '/settings', label: 'Settings & Info', icon: Settings, adminOnly: true },
     { to: '/privacy', label: 'Privacy Policy', icon: ShieldCheck },
+    { to: '/terms-and-conditions', label: 'Terms & Conditions', icon: FileCheck },
   ];
 
   return (

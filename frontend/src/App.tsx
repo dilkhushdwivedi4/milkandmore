@@ -32,6 +32,7 @@ import { CustomerPortal } from './pages/CustomerPortal';
 import { CustomerAccounts } from './pages/CustomerAccounts';
 import { CustomerHisaab } from './pages/CustomerHisaab';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
+import { TermsAndConditions } from './pages/TermsAndConditions';
 
 export const App: React.FC = () => {
   return (
@@ -41,6 +42,10 @@ export const App: React.FC = () => {
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/privacy-policy.html" element={<PrivacyPolicy />} />
+        <Route path="/terms" element={<TermsAndConditions />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+        <Route path="/terms-and-conditions.html" element={<TermsAndConditions />} />
+        <Route path="/terms-of-service" element={<TermsAndConditions />} />
 
         {/* Application Routes with Auth & Toast Context */}
         <Route
